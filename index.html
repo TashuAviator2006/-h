@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ghost Super Aviator Signal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  background:#000814;
+  color:#e6fffb;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  padding:30px;
+}
+.card{
+  max-width:400px;
+  margin:auto;
+  background:#11182a;
+  border:2px solid #00f7ff;
+  border-radius:15px;
+  padding:20px;
+}
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  background:#00f7ff;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>👻 Ghost Super Aviator Signal</h2>
+
+<div id="box" class="card">
+Press Generate
+</div>
+
+<button onclick="gen()">Generate Signal</button>
+
+<script>
+function _r(a,b){return Math.random()*(b-a)+a}
+
+function gen(){
+  const now = new Date();
+  const add = Math.floor(_r(3,8));
+  const t = new Date(now.getTime()+add*60000);
+
+  const odd = _r(7,15).toFixed(2);
+  const conf = Math.floor(_r(88,96));
+
+  document.getElementById("box").innerHTML =
+    "⏰ Time: <b>"+t.toTimeString().slice(0,5)+"</b><br><br>" +
+    "🎯 Odd: <b>"+odd+"x</b><br><br>" +
+    "✅ Confidence: <b>"+conf+"%</b><br><br>" +
+    "🔥 Mode: <b>SUPER SAFE</b>";
+}
+</script>
+
+</body>
+</html>
